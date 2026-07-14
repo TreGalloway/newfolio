@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { SITE } from '@/site.config';
+
+const uses = (await getCollection('uses')).sort((a, b) =>
+  a.data.category.localeCompare(b.data.category),
+);
+---
+
+<BaseLayout title="Uses" description={`Tools and hardware ${SITE.name} uses.`}>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
+    <SectionHeading eyebrow="Uses" />
+
+    <p class="text-ink-soft mb-10 max-w-xl">
+      A list of the hardware and software I use daily.
+    </p>
+
+    <div class="space-y-12">
+      {
+        uses.map((entry) => (
+          <div>
+            <h2 class="font-display text-ink text-xl font-medium">{entry.data.title}</h2>
+            <ul class="text-ink-soft mt-4 space-y-3">
+              {entry.data.items.map((item) => (
+                <li class="flex items-baseline gap-2">
+                  <span class="text-signal mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full" />
+                  <span>
+                    <span class="text-ink">{item.name}</span>
+                    {item.description && (
+                      <span class="text-ink-soft"> — {item.description}</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

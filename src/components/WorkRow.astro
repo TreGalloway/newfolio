@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { entry } = Astro.props;
+const { title, summary, date, tags, cover } = entry.data;
+
+const stamp = `${date.getFullYear()} · ${String(date.getMonth() + 1).padStart(2, '0')}`;
+---
+
+<a
+  href={`/work/${entry.id}`}
+  class="group border-line hover:border-signal grid grid-cols-[3.5rem_1fr_auto] items-center gap-4 border-b py-5 transition-colors sm:grid-cols-[4.5rem_1fr_auto] sm:gap-6"
+>
+  <span class="text-ink-soft font-mono text-xs">{stamp}</span>
+
+  <span class="min-w-0 flex items-center gap-4">
+    {
+      cover && (
+        <Image
+          src={cover}
+          alt={`Cover for ${title}`}
+          width={80}
+          height={80}
+          class="border-line h-10 w-10 rounded-sm border object-cover sm:h-12 sm:w-12"
+        />
+      )
+    }
+    <span class="min-w-0">
+      <span
+        class="font-display text-ink group-hover:text-signal block truncate text-lg transition-colors"
+      >
+        {title}
+      </span>
+      <span class="text-ink-soft hidden truncate text-sm sm:block">{summary}</span>
+    </span>
+  </span>
+
+  <span class="flex items-center gap-4">
+    <span class="text-ink-soft hidden font-mono text-[11px] md:block">
+      {tags.slice(0, 2).join(' · ')}
+    </span>
+    <span
+      aria-hidden="true"
+      class="text-ink-soft group-hover:text-signal transition-all group-hover:translate-x-1"
+    >
+      →
+    </span>
+  </span>
+</a>
